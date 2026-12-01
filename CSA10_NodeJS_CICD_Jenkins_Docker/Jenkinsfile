@@ -1,0 +1,50 @@
+pipeline {
+    agent any
+
+    environment {
+        IMAGE_NAME = 'csa10-cicd-sample'
+        CONTAINER_NAME = 'csa10-cicd-test'
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Install Dependencies') {
+            steps {
+                bat 'npm install'
+            }
+        }
+
+        stage('Run Unit Tests') {
+            steps {
+                bat 'npm test'
+            }
+        }
+
+        stage('Build Docker Image') {
+            steps {
+                bat 'docker build -t %IMAGE_NAME%:%BUILD_NUMBER% .'
+            }
+        }
+
+        stage('Deploy to Local Test Container') {
+            steps {
+                bat 'docker rm -f %CONTAINER_NAME% 2>NUL || exit /b 0'
+                bat 'docker run -d --name %CONTAINER_NAME% -p 3000:3000 %IMAGE_NAME%:%BUILD_NUMBER%'
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'Pipeline completed: tests passed and the image was deployed locally.'
+        }
+        failure {
+            echo 'Pipeline failed. Jenkins skips later stages after a failed stage.'
+        }
+    }
+}

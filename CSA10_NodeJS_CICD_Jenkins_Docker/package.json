@@ -1,0 +1,8 @@
+{
+  "name": "csa10-cicd-sample",
+  "version": "1.0.0",
+  "description": "CSA10 Jenkins CI/CD sample Node.js application",
+  "main": "app.js",
+  "scripts": { "start": "node app.js", "test": "node --test" },
+  "dependencies": { "express": "^4.21.2" }
+}

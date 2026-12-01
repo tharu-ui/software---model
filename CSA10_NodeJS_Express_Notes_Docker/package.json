@@ -1,0 +1,11 @@
+{
+  "name": "csa10-notes-api",
+  "version": "1.0.0",
+  "description": "CSA10 Node.js Express Notes API Docker practical",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "test": "node --test"
+  },
+  "dependencies": { "express": "^4.21.2" }
+}
